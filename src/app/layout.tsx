@@ -72,14 +72,6 @@ export const metadata: Metadata = {
     description:
       "Modern Full Stack Developer building Devdesh, secure applications and scalable web systems.",
 
-    images: [
-      {
-        url: "/og/cover.png",
-        width: 1200,
-        height: 630,
-        alt: "Rohit Alam Portfolio",
-      },
-    ],
   },
 
   twitter: {
@@ -92,7 +84,6 @@ export const metadata: Metadata = {
 
     creator: "@HtmlXzr13714",
 
-    images: ["/og/cover.png"],
   },
 
 
