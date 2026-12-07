@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: SQL Injection",
+  description: "How parameterized queries keep user input away from SQL commands.",
+  alternates: { canonical: "/security/sql-injection" },
+};

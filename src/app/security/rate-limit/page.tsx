@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: Rate Limiting",
+  description: "How a custom limiter protects login, OTP and contact endpoints.",
+  alternates: { canonical: "/security/rate-limit" },
+};

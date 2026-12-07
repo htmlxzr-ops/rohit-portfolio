@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: Encryption",
+  description: "HTTPS, one-way password hashing and end-to-end encryption in Devdesh.",
+  alternates: { canonical: "/security/encryption" },
+};

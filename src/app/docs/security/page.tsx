@@ -46,3 +46,9 @@ export default function SecurityDocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Docs: Security Practices",
+  description: "A technical summary of the security decisions in this build.",
+  alternates: { canonical: "/docs/security" },
+};

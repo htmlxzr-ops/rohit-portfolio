@@ -33,3 +33,9 @@ export default function ArchitectureDocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Docs: Architecture",
+  description: "How the frontend, API, auth, database, storage and email fit together.",
+  alternates: { canonical: "/docs/architecture" },
+};

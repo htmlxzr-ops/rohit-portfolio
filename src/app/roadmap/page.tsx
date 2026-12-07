@@ -51,3 +51,9 @@ export default function RoadmapPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Roadmap",
+  description: "What has been built on this site and what comes next.",
+  alternates: { canonical: "/roadmap" },
+};

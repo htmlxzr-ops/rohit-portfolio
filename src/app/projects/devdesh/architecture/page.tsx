@@ -60,3 +60,9 @@ export default function DevdeshArchitecturePage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh Architecture",
+  description: "The layers behind Devdesh: React, Node.js, PostgreSQL, Socket.io and WebRTC.",
+  alternates: { canonical: "/projects/devdesh/architecture" },
+};

@@ -62,3 +62,9 @@ export default function UsesPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Uses",
+  description: "The tools, hosting and workflow behind this site, built entirely on a phone.",
+  alternates: { canonical: "/uses" },
+};

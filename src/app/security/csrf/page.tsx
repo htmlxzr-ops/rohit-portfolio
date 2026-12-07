@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: CSRF",
+  description: "How SameSite cookies reduce cross-site request forgery risk.",
+  alternates: { canonical: "/security/csrf" },
+};

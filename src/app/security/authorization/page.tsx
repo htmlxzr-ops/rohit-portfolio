@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: Authorization",
+  description: "How roles and server-side checks protect the admin panel and API routes.",
+  alternates: { canonical: "/security/authorization" },
+};

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Heading from "@/components/common/Heading";
 import Button from "@/components/common/Button";
+import { compressImage } from "@/lib/image/compress";
 
 interface GalleryImage {
   id: number;
@@ -39,9 +40,7 @@ export default function AdminGalleryPage() {
     const selected = e.target.files?.[0];
     if (!selected) return;
     setFile(selected);
-    const reader = new FileReader();
-    reader.onload = () => setPreview(reader.result as string);
-    reader.readAsDataURL(selected);
+    compressImage(selected).then(setPreview).catch(() => setErrorMsg("Could not read image."));
   }
 
   async function handleUpload() {

@@ -42,3 +42,9 @@ export default function ApiDocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Docs: API Reference",
+  description: "Every API route this site exposes and what it does.",
+  alternates: { canonical: "/docs/api" },
+};

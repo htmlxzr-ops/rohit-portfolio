@@ -92,3 +92,48 @@ export async function DELETE(req: NextRequest) {
 
   return NextResponse.json({ success: true });
 }
+
+export async function PUT(req: NextRequest) {
+  const user = await getCurrentUser();
+  if (!user || user.role !== "ADMIN") {
+    return NextResponse.json({ success: false, message: "Unauthorized." }, { status: 403 });
+  }
+
+  const { id, title, excerpt, content, coverImage, coverImageId } = await req.json();
+
+  if (!id || !title || !excerpt || !content) {
+    return NextResponse.json(
+      { success: false, message: "Title, excerpt, and content are required." },
+      { status: 400 }
+    );
+  }
+
+  if (coverImage) {
+    const rows = await sql`SELECT cover_image_id FROM posts WHERE id = ${id}`;
+    const oldId = rows[0]?.cover_image_id;
+
+    if (oldId) {
+      try {
+        await deleteImage(oldId);
+      } catch (err) {
+        console.error("Cloudinary delete failed:", err);
+      }
+    }
+
+    await sql`
+      UPDATE posts
+      SET title = ${title}, excerpt = ${excerpt}, content = ${content},
+          cover_image = ${coverImage}, cover_image_id = ${coverImageId || null},
+          updated_at = NOW()
+      WHERE id = ${id}
+    `;
+  } else {
+    await sql`
+      UPDATE posts
+      SET title = ${title}, excerpt = ${excerpt}, content = ${content}, updated_at = NOW()
+      WHERE id = ${id}
+    `;
+  }
+
+  return NextResponse.json({ success: true });
+}

@@ -43,3 +43,9 @@ export default function StackPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Tech Stack",
+  description: "The technologies behind this site and Rohit Alam's active projects.",
+  alternates: { canonical: "/stack" },
+};

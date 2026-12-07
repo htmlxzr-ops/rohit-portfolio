@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: JWT",
+  description: "How signed tokens in httpOnly cookies keep sessions safe.",
+  alternates: { canonical: "/security/jwt" },
+};

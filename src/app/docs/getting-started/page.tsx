@@ -54,3 +54,9 @@ export default function GettingStartedDocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Docs: Getting Started",
+  description: "How this Next.js site is structured and where things live.",
+  alternates: { canonical: "/docs/getting-started" },
+};

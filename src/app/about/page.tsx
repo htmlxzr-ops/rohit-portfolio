@@ -109,3 +109,9 @@ export default function AboutPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "About",
+  description: "Rohit Alam is a student and self-taught Full Stack Developer building secure, real-time web applications.",
+  alternates: { canonical: "/about" },
+};

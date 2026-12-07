@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: XSS",
+  description: "How escaping and httpOnly cookies defend against cross-site scripting.",
+  alternates: { canonical: "/security/xss" },
+};

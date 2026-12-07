@@ -98,3 +98,9 @@ export default function PrivacyPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Privacy Policy",
+  description: "What data this site collects and how it is used and protected.",
+  alternates: { canonical: "/privacy" },
+};

@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: File Security",
+  description: "How uploads are restricted to admins and stored off the app server.",
+  alternates: { canonical: "/security/file-security" },
+};

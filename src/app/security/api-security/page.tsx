@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: API Security",
+  description: "How every route re-checks identity, validates input and hides internals.",
+  alternates: { canonical: "/security/api-security" },
+};

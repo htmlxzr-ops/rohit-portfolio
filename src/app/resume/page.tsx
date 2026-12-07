@@ -45,3 +45,9 @@ export default function ResumePage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Resume",
+  description: "A summary of Rohit Alam's skills and projects, with a downloadable PDF resume.",
+  alternates: { canonical: "/resume" },
+};

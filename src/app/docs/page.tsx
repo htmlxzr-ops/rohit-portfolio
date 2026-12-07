@@ -33,3 +33,9 @@ export default function DocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Documentation",
+  description: "Technical documentation for this site and Rohit Alam's projects.",
+  alternates: { canonical: "/docs" },
+};

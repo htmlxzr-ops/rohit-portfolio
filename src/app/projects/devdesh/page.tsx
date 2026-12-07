@@ -50,3 +50,9 @@ export default function DevdeshPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh",
+  description: "An encrypted messaging and social platform with calls, posts, Reels and developer tools.",
+  alternates: { canonical: "/projects/devdesh" },
+};

@@ -46,3 +46,9 @@ export default function DevdeshEncryptionPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh Encryption",
+  description: "How chat and calls are encrypted in every Devdesh mode.",
+  alternates: { canonical: "/projects/devdesh/encryption" },
+};

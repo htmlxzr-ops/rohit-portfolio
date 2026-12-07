@@ -41,3 +41,9 @@ export default function DevdeshChangelogPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh Changelog",
+  description: "What has been built in Devdesh so far.",
+  alternates: { canonical: "/projects/devdesh/changelog" },
+};

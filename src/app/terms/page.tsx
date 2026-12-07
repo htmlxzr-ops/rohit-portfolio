@@ -76,3 +76,9 @@ export default function TermsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Terms of Service",
+  description: "The terms for using this personal portfolio site.",
+  alternates: { canonical: "/terms" },
+};

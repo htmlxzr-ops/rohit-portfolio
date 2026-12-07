@@ -60,3 +60,9 @@ export default function ExperiencePage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Experience",
+  description: "How Rohit Alam learned by building real projects, from Devdesh to this portfolio.",
+  alternates: { canonical: "/experience" },
+};

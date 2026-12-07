@@ -86,3 +86,9 @@ export default function ProjectsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Projects",
+  description: "Devdesh and Chat-Winner, the encrypted messaging projects Rohit Alam is building.",
+  alternates: { canonical: "/projects" },
+};

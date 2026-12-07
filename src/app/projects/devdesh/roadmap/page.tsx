@@ -54,3 +54,9 @@ export default function DevdeshRoadmapPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh Roadmap",
+  description: "What is done in Devdesh and what is still ahead.",
+  alternates: { canonical: "/projects/devdesh/roadmap" },
+};

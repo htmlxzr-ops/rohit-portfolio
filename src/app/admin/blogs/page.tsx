@@ -3,12 +3,14 @@
 import { useEffect, useState, FormEvent } from "react";
 import Heading from "@/components/common/Heading";
 import Button from "@/components/common/Button";
+import { compressImage } from "@/lib/image/compress";
 
 interface Post {
   id: number;
   title: string;
   slug: string;
   excerpt: string;
+  content: string;
   cover_image: string | null;
   published: boolean;
   created_at: string;
@@ -18,12 +20,13 @@ export default function AdminBlogsPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const [title, setTitle] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [content, setContent] = useState("");
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [existingCover, setExistingCover] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [deletingId, setDeletingId] = useState<number | null>(null);
@@ -41,14 +44,43 @@ export default function AdminBlogsPage() {
     loadPosts();
   }, []);
 
+  function resetForm() {
+    setTitle("");
+    setExcerpt("");
+    setContent("");
+    setImagePreview(null);
+    setExistingCover(null);
+    setEditingId(null);
+    setErrorMsg("");
+  }
+
+  function startEdit(post: Post) {
+    setTitle(post.title);
+    setExcerpt(post.excerpt);
+    setContent(post.content);
+    setImagePreview(null);
+    setExistingCover(post.cover_image);
+    setEditingId(post.id);
+    setErrorMsg("");
+    setShowForm(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleForm() {
+    if (showForm) {
+      resetForm();
+      setShowForm(false);
+    } else {
+      setShowForm(true);
+    }
+  }
+
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    setImageFile(file);
-
-    const reader = new FileReader();
-    reader.onload = () => setImagePreview(reader.result as string);
-    reader.readAsDataURL(file);
+    compressImage(file)
+      .then(setImagePreview)
+      .catch(() => setErrorMsg("Could not read image."));
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -60,7 +92,7 @@ export default function AdminBlogsPage() {
       let coverImage: string | null = null;
       let coverImageId: string | null = null;
 
-      if (imageFile && imagePreview) {
+      if (imagePreview) {
         const uploadRes = await fetch("/api/admin/upload", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -77,23 +109,26 @@ export default function AdminBlogsPage() {
       }
 
       const res = await fetch("/api/admin/blogs", {
-        method: "POST",
+        method: editingId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, excerpt, content, coverImage, coverImageId }),
+        body: JSON.stringify({
+          id: editingId,
+          title,
+          excerpt,
+          content,
+          coverImage,
+          coverImageId,
+        }),
       });
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setErrorMsg(data.message || "Failed to create post.");
+        setErrorMsg(data.message || "Failed to save post.");
         setSubmitting(false);
         return;
       }
 
-      setTitle("");
-      setExcerpt("");
-      setContent("");
-      setImageFile(null);
-      setImagePreview(null);
+      resetForm();
       setShowForm(false);
       loadPosts();
     } catch {
@@ -134,19 +169,23 @@ export default function AdminBlogsPage() {
     }
   }
 
+  const previewSrc = imagePreview || existingCover;
+
   return (
     <div>
       <div className="flex-between">
         <Heading as="h1" gradient>
           Blogs
         </Heading>
-        <Button variant="primary" onClick={() => setShowForm(!showForm)}>
+        <Button variant="primary" onClick={toggleForm}>
           {showForm ? "Cancel" : "New Post"}
         </Button>
       </div>
 
       {showForm && (
         <form onSubmit={handleSubmit} className="card mt-4 space-y-4">
+          <h4>{editingId ? "Edit Post" : "New Post"}</h4>
+
           <input
             type="text"
             placeholder="Title"
@@ -172,20 +211,22 @@ export default function AdminBlogsPage() {
           />
 
           <div>
-            <label className="text-sm text-muted">Cover Image (optional)</label>
+            <label className="text-sm text-muted">
+              {editingId ? "Replace Cover Image (optional)" : "Cover Image (optional)"}
+            </label>
             <input type="file" accept="image/*" onChange={handleImageChange} className="input mt-1" />
-            {imagePreview && (
+            {previewSrc && (
               <img
-                src={imagePreview}
+                src={previewSrc}
                 alt="Preview"
                 className="mt-2 rounded"
-                style={{ maxHeight: "200px", objectFit: "cover" }}
+                style={{ maxHeight: "200px", objectFit: "contain" }}
               />
             )}
           </div>
 
           <Button type="submit" variant="primary" disabled={submitting}>
-            {submitting ? "Publishing..." : "Publish Post"}
+            {submitting ? "Saving..." : editingId ? "Save Changes" : "Publish Post"}
           </Button>
 
           {errorMsg && (
@@ -231,11 +272,17 @@ export default function AdminBlogsPage() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="flex-between">
                 <h4>{post.title}</h4>
-                <span className="badge" style={{ background: post.published ? "rgba(34,197,94,.15)" : "rgba(255,213,79,.15)" }}>
+                <span
+                  className="badge"
+                  style={{ background: post.published ? "rgba(34,197,94,.15)" : "rgba(255,213,79,.15)" }}
+                >
                   {post.published ? "Published" : "Draft"}
                 </span>
               </div>
-              <p className="mt-1 text-secondary" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <p
+                className="mt-1 text-secondary"
+                style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+              >
                 {post.excerpt}
               </p>
               <div className="mt-2 flex-between">
@@ -243,6 +290,13 @@ export default function AdminBlogsPage() {
                   {new Date(post.created_at).toLocaleDateString()}
                 </small>
                 <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => startEdit(post)}
+                    className="text-sm text-primary"
+                    style={{ background: "none", border: "none", cursor: "pointer" }}
+                  >
+                    Edit
+                  </button>
                   <button
                     onClick={() => handleTogglePublish(post.id, post.published)}
                     disabled={togglingId === post.id}

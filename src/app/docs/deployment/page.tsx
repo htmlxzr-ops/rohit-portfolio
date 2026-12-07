@@ -54,3 +54,9 @@ export default function DeploymentDocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Docs: Deployment",
+  description: "How this site is built and deployed on Vercel.",
+  alternates: { canonical: "/docs/deployment" },
+};

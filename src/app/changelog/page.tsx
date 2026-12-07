@@ -61,3 +61,9 @@ export default function ChangelogPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Changelog",
+  description: "A running log of how this site has been built.",
+  alternates: { canonical: "/changelog" },
+};

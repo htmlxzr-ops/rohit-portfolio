@@ -39,3 +39,9 @@ export default function SecurityTopicPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security: Authentication",
+  description: "How accounts are verified with hashed passwords, signed sessions and email OTP.",
+  alternates: { canonical: "/security/authentication" },
+};

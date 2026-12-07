@@ -96,3 +96,9 @@ export default async function BlogsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Blog",
+  description: "Writing on web development, security and building Devdesh.",
+  alternates: { canonical: "/blogs" },
+};

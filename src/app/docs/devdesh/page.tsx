@@ -38,3 +38,9 @@ export default function DevdeshDocsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Docs: Devdesh",
+  description: "Technical notes on the Devdesh platform.",
+  alternates: { canonical: "/docs/devdesh" },
+};

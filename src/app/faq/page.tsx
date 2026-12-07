@@ -54,3 +54,9 @@ export default function FaqPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "FAQ",
+  description: "Answers about this portfolio, Devdesh and Chat-Winner.",
+  alternates: { canonical: "/faq" },
+};

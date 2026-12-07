@@ -1,9 +1,50 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Section from "@/components/common/Section";
 import Heading from "@/components/common/Heading";
 import { sql } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const rows = await sql`
+    SELECT title, excerpt, cover_image, created_at, updated_at
+    FROM posts WHERE slug = ${slug} AND published = TRUE
+  `;
+  const post = rows[0];
+
+  if (!post) {
+    return { title: "Post not found", robots: { index: false } };
+  }
+
+  const url = `/blogs/${slug}`;
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: new Date(post.created_at).toISOString(),
+      modifiedTime: new Date(post.updated_at || post.created_at).toISOString(),
+      ...(post.cover_image ? { images: [{ url: post.cover_image }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      ...(post.cover_image ? { images: [post.cover_image] } : {}),
+    },
+  };
+}
 
 export default async function BlogPostPage({
   params,

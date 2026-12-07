@@ -66,3 +66,9 @@ export default function DevdeshFeaturesPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh Features",
+  description: "Chat, calls, posts, Reels, communities and developer tools in Devdesh.",
+  alternates: { canonical: "/projects/devdesh/features" },
+};

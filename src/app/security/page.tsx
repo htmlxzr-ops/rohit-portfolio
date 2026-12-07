@@ -28,3 +28,9 @@ export default function SecurityPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Security",
+  description: "How this site is secured, with every topic tied to real code.",
+  alternates: { canonical: "/security" },
+};

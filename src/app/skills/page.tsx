@@ -79,3 +79,9 @@ export default function SkillsPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Skills",
+  description: "Full stack web development, Python and cyber security skills of Rohit Alam.",
+  alternates: { canonical: "/skills" },
+};

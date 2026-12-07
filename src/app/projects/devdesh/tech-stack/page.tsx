@@ -37,3 +37,9 @@ export default function DevdeshTechStackPage() {
     </Section>
   );
 }
+
+export const metadata = {
+  title: "Devdesh Tech Stack",
+  description: "React, Node.js, PostgreSQL, Socket.io and WebRTC behind Devdesh.",
+  alternates: { canonical: "/projects/devdesh/tech-stack" },
+};
