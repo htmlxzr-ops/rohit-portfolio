@@ -18,8 +18,8 @@ export default function AboutPreview() {
             afterthought.
           </p>
           <div className="mt-3">
-            <Link href="/about">
-              <Button variant="outline">Read More</Button>
+            <Link href="/about" className="btn btn-outline">
+              Read More
             </Link>
           </div>
         </div>
