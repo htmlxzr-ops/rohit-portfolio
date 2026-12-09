@@ -46,7 +46,7 @@ export default function GalleryPage() {
         {images.map((img) => (
           <div key={img.id} className="post-card" onClick={() => setLightbox(img)}>
             <div className="post-cover">
-              <img src={img.image_url} alt={img.caption || "Gallery image"} />
+              <><img className="bg" src={img.image_url} alt="" aria-hidden="true" /><img className="fg" src={img.image_url} alt={img.caption || "Gallery image"} /></>
             </div>
             <div className="post-body">
               {img.caption && <h2 className="post-title">{img.caption}</h2>}
