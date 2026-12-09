@@ -1200,3 +1200,7 @@ section{
 /* ---- ui v3.1 : hero fix ---- */
 .hero-bg.hero-bg{margin-top:0;padding-top:1.5rem;position:relative}
 .hero-bg a,.hero-bg button{position:relative;z-index:10}
+
+/* ---- ui v3.2 : glow layers never block taps ---- */
+.hero-bg::before,.hero-bg::after{pointer-events:none;z-index:0}
+.hero-bg > div:not(.pointer-events-none){position:relative;z-index:10}
