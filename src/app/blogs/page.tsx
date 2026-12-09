@@ -26,7 +26,7 @@ export default async function BlogsPage() {
           {posts.map((post) => (
             <Link key={post.slug} href={`/blogs/${post.slug}`} className="post-card">
               <div className="post-cover">
-                {post.cover_image && (<><img className="bg" src={post.cover_image} alt="" aria-hidden="true" /><img className="fg" src={post.cover_image} alt={post.title} /></>)}
+                {post.cover_image && <img className="fg" loading="lazy" src={post.cover_image} alt={post.title} />}
               </div>
               <div className="post-body">
                 <h2 className="post-title">{post.title}</h2>

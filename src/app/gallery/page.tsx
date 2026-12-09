@@ -42,17 +42,15 @@ export default function GalleryPage() {
         <p className="mt-4 text-muted">No images yet — coming soon.</p>
       )}
 
-      <div className="post-grid">
+      <div className="masonry">
         {images.map((img) => (
-          <div key={img.id} className="post-card" onClick={() => setLightbox(img)}>
-            <div className="post-cover">
-              <><img className="bg" src={img.image_url} alt="" aria-hidden="true" /><img className="fg" src={img.image_url} alt={img.caption || "Gallery image"} /></>
-            </div>
-            <div className="post-body">
-              {img.caption && <h2 className="post-title">{img.caption}</h2>}
-              <small className="post-meta">{fmtDate(img.created_at)}</small>
-            </div>
-          </div>
+          <figure key={img.id} className="masonry-item" onClick={() => setLightbox(img)}>
+            <img src={img.image_url} alt={img.caption || "Gallery image"} loading="lazy" />
+            <figcaption className="masonry-cap">
+              {img.caption}
+              <small>{fmtDate(img.created_at)}</small>
+            </figcaption>
+          </figure>
         ))}
       </div>
 

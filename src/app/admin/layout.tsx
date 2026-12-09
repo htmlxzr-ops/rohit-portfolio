@@ -24,7 +24,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="py-section">
+    <div className="py-section page-pad">
       <div className="container">
         <div className="mb-4 flex gap-2 overflow-x-auto whitespace-nowrap border-b border-white/10 pb-4">
           {adminNav.map((item) => (
