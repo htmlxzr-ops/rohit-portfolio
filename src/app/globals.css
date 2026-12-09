@@ -1176,3 +1176,6 @@ section{
 :root{--header-h:4.75rem}
 @media(min-width:1024px){:root{--header-h:6rem}}
 .page-pad.page-pad{padding-top:calc(var(--header-h) + 1.25rem)}
+
+/* ---- ui v2.4 ---- */
+.page-pad.page-pad{padding-top:.75rem}
