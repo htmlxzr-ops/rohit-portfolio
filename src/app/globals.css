@@ -1171,3 +1171,8 @@ section{
 .masonry-item img{display:block;width:100%;height:auto}
 .masonry-cap{padding:.55rem .7rem;font-size:.8rem;line-height:1.35}
 .masonry-cap small{display:block;opacity:.55;font-size:.7rem;margin-top:.15rem}
+
+/* ---- ui v2.3 ---- */
+:root{--header-h:4.75rem}
+@media(min-width:1024px){:root{--header-h:6rem}}
+.page-pad.page-pad{padding-top:calc(var(--header-h) + 1.25rem)}
