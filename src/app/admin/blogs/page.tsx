@@ -4,6 +4,7 @@ import { useEffect, useState, FormEvent } from "react";
 import Heading from "@/components/common/Heading";
 import Button from "@/components/common/Button";
 import { compressImage } from "@/lib/image/compress";
+import { fmtDate } from "@/lib/helpers/date";
 
 interface Post {
   id: number;
@@ -173,7 +174,7 @@ export default function AdminBlogsPage() {
 
   return (
     <div>
-      <div className="flex-between">
+      <div className="admin-head">
         <Heading as="h1" gradient>
           Blogs
         </Heading>
@@ -245,75 +246,31 @@ export default function AdminBlogsPage() {
 
       <div className="mt-4 space-y-3">
         {posts.map((post) => (
-          <div key={post.id} className="card" style={{ display: "flex", gap: "1rem" }}>
-            <div
-              style={{
-                width: "80px",
-                height: "80px",
-                borderRadius: "12px",
-                overflow: "hidden",
-                flexShrink: 0,
-                background: "rgba(255,255,255,.04)",
-              }}
-            >
-              {post.cover_image ? (
-                <img
-                  src={post.cover_image}
-                  alt={post.title}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-              ) : (
-                <div className="flex-center" style={{ width: "100%", height: "100%" }}>
-                  <small className="text-muted">No image</small>
-                </div>
-              )}
+          <div key={post.id} className="admin-row">
+            <div className="admin-thumb">
+              {post.cover_image && <img src={post.cover_image} alt={post.title} />}
             </div>
-
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="flex-between">
-                <h4>{post.title}</h4>
-                <span
-                  className="badge"
-                  style={{ background: post.published ? "rgba(34,197,94,.15)" : "rgba(255,213,79,.15)" }}
+            <div className="admin-main">
+              <h4 className="admin-title">{post.title}</h4>
+              <span className={"status " + (post.published ? "on" : "off")}>
+                {post.published ? "Published" : "Draft"}
+              </span>
+              <small className="post-meta">{fmtDate(post.created_at)}</small>
+              <div className="admin-actions">
+                <button onClick={() => startEdit(post)}>Edit</button>
+                <button
+                  onClick={() => handleTogglePublish(post.id, post.published)}
+                  disabled={togglingId === post.id}
                 >
-                  {post.published ? "Published" : "Draft"}
-                </span>
-              </div>
-              <p
-                className="mt-1 text-secondary"
-                style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-              >
-                {post.excerpt}
-              </p>
-              <div className="mt-2 flex-between">
-                <small className="text-muted">
-                  {new Date(post.created_at).toLocaleDateString()}
-                </small>
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => startEdit(post)}
-                    className="text-sm text-primary"
-                    style={{ background: "none", border: "none", cursor: "pointer" }}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => handleTogglePublish(post.id, post.published)}
-                    disabled={togglingId === post.id}
-                    className="text-sm text-primary"
-                    style={{ background: "none", border: "none", cursor: "pointer" }}
-                  >
-                    {togglingId === post.id ? "..." : post.published ? "Unpublish" : "Publish"}
-                  </button>
-                  <button
-                    onClick={() => handleDelete(post.id)}
-                    disabled={deletingId === post.id}
-                    className="text-sm"
-                    style={{ background: "none", border: "none", cursor: "pointer", color: "#EF4444" }}
-                  >
-                    {deletingId === post.id ? "Deleting..." : "Delete"}
-                  </button>
-                </div>
+                  {togglingId === post.id ? "..." : post.published ? "Unpublish" : "Publish"}
+                </button>
+                <button
+                  className="danger"
+                  onClick={() => handleDelete(post.id)}
+                  disabled={deletingId === post.id}
+                >
+                  {deletingId === post.id ? "Deleting..." : "Delete"}
+                </button>
               </div>
             </div>
           </div>

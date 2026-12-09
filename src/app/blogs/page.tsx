@@ -1,6 +1,7 @@
 import Section from "@/components/common/Section";
 import Heading from "@/components/common/Heading";
 import { sql } from "@/lib/db";
+import { fmtDate } from "@/lib/helpers/date";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -12,83 +13,26 @@ export default async function BlogsPage() {
   `;
 
   return (
-    <Section className="py-section">
-      <Heading as="h1" gradient>
-        Blog
-      </Heading>
+    <Section className="py-section page-pad">
+      <Heading as="h1" gradient>Blog</Heading>
       <p className="mt-2 max-w-xl">
         Thoughts on development, security, and building Devdesh.
       </p>
 
       {posts.length === 0 ? (
-        <p className="mt-4 text-muted">
-          No posts yet — new writing is coming soon.
-        </p>
+        <p className="mt-4 text-muted">No posts yet — new writing is coming soon.</p>
       ) : (
-        <div className="mt-4 grid-3">
+        <div className="post-grid">
           {posts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blogs/${post.slug}`}
-              className="card hover-lift"
-              style={{ display: "flex", flexDirection: "column", height: "100%" }}
-            >
-              <div
-                style={{
-                  width: "100%",
-                  height: "220px",
-                  borderRadius: "16px",
-                  overflow: "hidden",
-                  marginBottom: "1rem",
-                  background: "rgba(255,255,255,.04)",
-                  flexShrink: 0,
-                }}
-              >
-                {post.cover_image ? (
-                  <img
-                    src={post.cover_image}
-                    alt={post.title}
-                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                  />
-                ) : (
-                  <div
-                    className="flex-center"
-                    style={{ width: "100%", height: "100%" }}
-                  >
-                    <span className="text-muted" style={{ fontSize: "0.8rem" }}>
-                      No cover image
-                    </span>
-                  </div>
-                )}
+            <Link key={post.slug} href={`/blogs/${post.slug}`} className="post-card">
+              <div className="post-cover">
+                {post.cover_image && <img src={post.cover_image} alt={post.title} />}
               </div>
-
-              <h4
-                style={{
-                  display: "-webkit-box",
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: "vertical",
-                  overflow: "hidden",
-                }}
-              >
-                {post.title}
-              </h4>
-
-              <p
-                className="mt-1 text-secondary"
-                style={{
-                  display: "-webkit-box",
-                  WebkitLineClamp: 3,
-                  WebkitBoxOrient: "vertical",
-                  overflow: "hidden",
-                  flexGrow: 1,
-                }}
-              >
-                {post.excerpt}
-              </p>
-
-              <small className="text-muted mt-2">
-                {new Date(post.created_at).toLocaleDateString()}
-              </small>
+              <div className="post-body">
+                <h2 className="post-title">{post.title}</h2>
+                <p className="post-excerpt">{post.excerpt}</p>
+                <small className="post-meta">{fmtDate(post.created_at)}</small>
+              </div>
             </Link>
           ))}
         </div>

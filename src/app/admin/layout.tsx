@@ -26,12 +26,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="py-section">
       <div className="container">
-        <div className="mb-4 flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <div className="mb-4 flex gap-2 overflow-x-auto whitespace-nowrap border-b border-white/10 pb-4">
           {adminNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-xl border border-white/10 px-4 py-2 text-sm text-secondary transition hover:border-cyan-400/50 hover:text-primary"
+              className="shrink-0 rounded-xl border border-white/10 px-4 py-2 text-sm text-secondary transition hover:border-cyan-400/50 hover:text-primary"
             >
               {item.label}
             </Link>
