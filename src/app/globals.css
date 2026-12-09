@@ -1204,3 +1204,9 @@ section{
 /* ---- ui v3.2 : glow layers never block taps ---- */
 .hero-bg::before,.hero-bg::after{pointer-events:none;z-index:0}
 .hero-bg > div:not(.pointer-events-none){position:relative;z-index:10}
+
+/* ---- ui v3.3 : header offset, single source of truth ---- */
+body > main{padding-top:var(--header-h)}
+.page-pad.page-pad{padding-top:1rem}
+.py-section.page-pad .overflow-x-auto{scrollbar-width:none}
+.py-section.page-pad .overflow-x-auto::-webkit-scrollbar{display:none}
