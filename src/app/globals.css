@@ -1196,3 +1196,7 @@ section{
 @media(min-width:769px){
   .card:hover{border-color:rgba(34,211,238,.4)}
 }
+
+/* ---- ui v3.1 : hero fix ---- */
+.hero-bg.hero-bg{margin-top:0;padding-top:1.5rem;position:relative}
+.hero-bg a,.hero-bg button{position:relative;z-index:10}
