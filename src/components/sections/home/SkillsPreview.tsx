@@ -15,7 +15,7 @@ export default function SkillsPreview() {
         </Link>
       </div>
 
-      <div className="mt-4 grid-3">
+      <div className="mt-4 grid-3 skills-grid">
         {skills.map((skill) => (
           <div key={skill.name} className="card">
             <p style={{ fontWeight: 600 }}>{skill.name}</p>
